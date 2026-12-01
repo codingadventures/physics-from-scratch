@@ -4,7 +4,7 @@ For **Gio**, not for learners. Read a topic, then write the lesson in your own w
 
 | Topic | Feeds | Status |
 |---|---|---|
-| [Integration](integration.md) | pill 1.4 | ready |
+| [Integration](integration.md) | [pill 1.4](../../course/m1/pill-1.4-integration.md) | ready |
 | Moment of inertia | pill 1.3 | not started |
 | Fixed timestep | pill 1.5 | not started |
 | Broadphase | M3 | not started |
@@ -13,11 +13,11 @@ For **Gio**, not for learners. Read a topic, then write the lesson in your own w
 
 Pick the next topic and say so; I write it the same way.
 
-Rules for these guides: short, scannable, every number carries its check (AGENTS.md rule 7), unverified claims are flagged, no copied passages.
+Rules for these guides: short, scannable, every number carries its check ([AGENTS.md](../../AGENTS.md) rule 7), unverified claims are flagged, no copied passages.
 
 ## Writing formulas
 
-Use `$...$` for a formula inside a sentence and `$$...$$` on its own lines for a displayed one. KaTeX renders them on the site, and GitHub renders the same syntax.
+Use `$...$` for a formula inside a sentence and `$$...$$` on its own lines for a displayed one. KaTeX renders them on the site (D-040), and GitHub renders the same syntax. Lessons use the same rule.
 
 ```
 The energy is $E = \tfrac12 m v^2$. Displayed:
