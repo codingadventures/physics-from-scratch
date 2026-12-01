@@ -5,7 +5,7 @@ This tree is the source of truth for the project. Each section is a folder with 
 ## Repository layout (target)
 
 ```
-physics-course/
+physics-from-scratch/
   README.md  AGENTS.md  CLAUDE.md
   docs/plan/          the plan (this tree)
   course/             lesson content: pills and exercise pages, written from the module specs (proposed, see OQ-09)
@@ -15,7 +15,7 @@ physics-course/
   docs/study/         study guides for the author, one per topic (D-039)
 ```
 
-`docs/plan/`, `docs/study/`, `course/` (M0-M2), `site/`, the root files, `starter/` (toolchain, given types, exercise stubs, test helpers, two visuals), `.devcontainer/` and `.github/` exist today. Everything else is created by work packages in `13-agent-plan`.
+`docs/plan/`, `docs/study/`, `course/` (M0-M2), `site/`, the root files, `starter/` (given types, exercise stubs, tests for Exercises 0 to 2, test helpers, visuals, `oracle/`), `.devcontainer/` and `.github/` exist today. `journal/` does not exist yet. Everything else is created by work packages in `13-agent-plan`.
 
 ## Sections
 
@@ -24,7 +24,7 @@ physics-course/
 | 00 | [Goal](00-goal/README.md) | drafted | none | Author review |
 | 01 | [Format](01-format/README.md) | drafted | 00 | Author review |
 | 02 | [Contract](02-contract/README.md) | frozen | 00, 01 | Author confirms the WP-02 signature table (D-028) |
-| 03 | [Repo spec](03-repo-spec/README.md) | drafted | 02 | WP-01 and WP-02 done; R1 review, then `npm run progress` and WP-03 |
+| 03 | [Repo spec](03-repo-spec/README.md) | drafted | 02 | WP-01 to WP-03 done; Exercises 0 to 2 have tests, later ones are stubs only |
 | 04 | [Visual layer](04-visual-layer/README.md) | drafted | 02, 03 | WP-03 framework done; must-have visuals come with module content |
 | 05 | [Solutions policy](05-solutions-policy/README.md) | drafted | 01 | Author review |
 | 06 | [References](06-references/README.md) | done | none | Add the PDF list from the author (OQ-07); optional Box2D v3 and Physac dissections |
@@ -34,15 +34,15 @@ physics-course/
 | 10 | [Backlog](10-backlog/README.md) | drafted | none | none |
 | 11 | [Decisions](11-decisions/README.md) | drafted | none | Append as decisions are made |
 | 12 | [Open questions](12-open-questions/README.md) | drafted | none | Author answers |
-| 13 | [Agent plan](13-agent-plan/README.md) | drafted | all | Hand [NEXT-AGENT-PROMPT](NEXT-AGENT-PROMPT.md) to the lead agent |
+| 13 | [Agent plan](13-agent-plan/README.md) | drafted | all | Phase 1 done and batch A merged; batch B paused (D-037). [NEXT-AGENT-PROMPT](NEXT-AGENT-PROMPT.md) is historical |
 
 Modules:
 
 | Module | Spec | Status |
 |---|---|---|
-| M0 Setup and just enough TypeScript | [m0](08-modules/m0-setup/README.md) | content drafted and reviewed; author review pending |
-| M1 Rigid body representation | [m1](08-modules/m1-rigid-body/README.md) | content drafted and reviewed, V1 built; author review pending |
-| M2 Gathering and the world | [m2](08-modules/m2-gathering/README.md) | content drafted and reviewed; author review pending |
+| M0 Setup and just enough TypeScript | [m0](08-modules/m0-setup/README.md) | agent first draft, reviewed; Gio rewrites (D-037, OQ-21) |
+| M1 Rigid body representation | [m1](08-modules/m1-rigid-body/README.md) | agent first draft, reviewed, V1 built; Gio rewrites (D-037, OQ-21) |
+| M2 Gathering and the world | [m2](08-modules/m2-gathering/README.md) | agent first draft, reviewed; Gio rewrites (D-037, OQ-21) |
 | M3 Broadphase | [m3](08-modules/m3-broadphase/README.md) | outline drafted |
 | M4 Narrowphase | [m4](08-modules/m4-narrowphase/README.md) | outline drafted |
 | M5 Collision response | [m5](08-modules/m5-response/README.md) | outline drafted |
