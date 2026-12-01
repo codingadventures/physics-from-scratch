@@ -1,5 +1,7 @@
 # Prompt for the lead agent
 
+> **Historical.** This was the Phase 1 kickoff prompt. Phase 1 is done. Current instructions: `CLAUDE.md` and `AGENTS.md` at the repository root, and the study-guide vision in D-037.
+
 Paste this into Claude Code at the repository root (after the plan tree is committed).
 
 ```

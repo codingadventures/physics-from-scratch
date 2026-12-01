@@ -21,19 +21,23 @@ A public, hands-on course that teaches how a 2D rigid body physics engine works 
 - **Gio writes the lessons.** Gio learns each topic and writes the lesson himself. Agents prepare study material (`docs/study/`), the site, the stubs and the tests. They do not write lessons for later modules until Gio says so.
 - **Consequence:** the M0-M2 pills drafted by agents are first drafts to be rewritten in this voice. How much and in which order is open (OQ-21).
 
-## State of the project today
+## State of the project today (2026-12-01)
 
 **Exists:**
 
-- This planning tree: goal, format, draft contract, repo spec, visual layer spec, solutions policy, reference list, blog stack proposal, decisions log, open questions, agent plan.
-- Outlines for 7 standard modules (38 pills, 9 exercises) and a 7-module advanced track.
-- A reference list: one source fetched and read, several more listed in it (existence not yet checked by opening them), the rest from background knowledge and unverified.
+- The planning tree (this folder), with a frozen contract (D-027).
+- `starter/`: given code, stubs for every exercise, tests for Exercises 0 to 2, test helpers, CI, a dev container, the visuals player and visuals V0 and V1, and `oracle/` (Box2D Lite and Box2D 2.4 yardsticks with a scoring harness).
+- `course/`: agent first drafts of M0 to M2 (pills 0.1 to 2.4, Exercises 0 to 2). Gio rewrites them in his own voice (D-037).
+- `site/`: live on GitHub Pages, with an in-browser editor for Exercise 1 (D-038, D-045).
+- `docs/study/`: study guides for the author (so far: integration).
+- References verified, and a Box2D Lite dissection (`06-references`).
 
 **Does not exist yet:**
 
-- Any code, test, repo skeleton, CI or website.
-- Any lesson text, exercise page or visual.
-- Verified references, licence files, a blog name or domain.
+- Lessons for M3 to M6 and the advanced track (outlines only).
+- Tests for Exercises 3 to 5c, and demos 3 to 6.
+- Journal posts, About page, a blog name or domain.
+- Learner progress saved to GitHub (D-046, blocked on OQ-26).
 - Reference solutions. This is deliberate: there are none (see 05-solutions-policy).
 
 ## Audience
@@ -127,9 +131,9 @@ Everything below is in `10-backlog`, not excluded forever:
 
 | Phase | Content |
 |---|---|
-| 0 | This tree committed to the repository (done by the author) |
-| 1 | Foundations: repo bootstrap, contract in code, trace and player, blog scaffold, reference verification |
-| 2 | Module content, in three batches |
+| 0 | This tree committed to the repository (done) |
+| 1 | Foundations: repo bootstrap, contract in code, trace and player, blog scaffold, reference verification (done) |
+| 2 | Module content, in three batches (batch A drafted; batches B and C paused while Gio writes lessons, D-037) |
 | 3 | Advanced track, after the author finishes the standard track |
 | 4 | Integration, polish, launch |
 

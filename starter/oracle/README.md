@@ -60,6 +60,7 @@ So after the first contact, paths drift apart. Compare the scores, not the paths
 
 ## Provenance and checks
 
+- The TypeScript source of the Box2D Lite port (`lite.ts` and its build scripts) is not in this repository, on purpose, so learners meet it only as compiled code. The author keeps it elsewhere. `box2d.js` comes from the public box2d.ts project.
 - `engines/lite.js`: Box2D Lite (Erin Catto, MIT). Doubles instead of float32, joints removed.
   Checked against the C++ original built in double precision: identical to 1e-10 on single
   boxes and 8e-7 on a five-box stack (the only difference is the maths library's sin and cos).

@@ -15,7 +15,7 @@ A small engine that simulates 2..N rigid bodies, detects collisions between circ
 
 ## Status
 
-**Foundations phase.** The starter toolchain is set up; exercise stubs, tests, lessons and the site are not written yet. The plan lives in [docs/plan/INDEX.md](docs/plan/INDEX.md).
+**Vertical slice.** Built and live: the starter project with Exercise 0 to 2 stubs and tests, first-draft pills for the first three modules, the interactive visuals player, the Box2D oracle, the [site](https://codingadventures.github.io/physics-from-scratch/), and an in-browser editor for Exercise 1. Later modules are outlines only. The author is rewriting the lessons in their own voice. The plan lives in [docs/plan/INDEX.md](docs/plan/INDEX.md).
 
 ## Getting started
 
@@ -26,15 +26,17 @@ Use this repository as a template (**Use this template** on GitHub) so you have 
 | Path | Purpose |
 |---|---|
 | `docs/plan/` | The plan, one folder per section (start at INDEX.md) |
-| `course/` | Lesson content: pills and exercise pages (not yet written) |
-| `starter/` | The TypeScript starter project: given code, stubs, tests, demos (toolchain only so far) |
+| `course/` | Lesson content: pills and exercise pages (first drafts for M0-M2) |
+| `starter/` | The TypeScript starter project: given code, stubs, tests, demos, and `oracle/` (Box2D yardsticks and scoring) |
 | `site/` | The website, published at https://codingadventures.github.io/physics-from-scratch/ |
 | `docs/study/` | Study guides for the author, one per topic |
-| `journal/` | The author's own posts about doing the course (written by the author) |
+| `journal/` | The author's own posts about doing the course (not created yet) |
+
+A longer folder map, and a short note on Astro: [docs/repo-structure.md](docs/repo-structure.md).
 
 ## Working with agents
 
-Agents (Claude Code) start from [AGENTS.md](AGENTS.md).
+Agents (Claude Code) start from [CLAUDE.md](CLAUDE.md), which points to [AGENTS.md](AGENTS.md).
 
 ## Licence
 
