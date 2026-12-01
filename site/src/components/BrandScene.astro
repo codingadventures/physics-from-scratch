@@ -1,0 +1,111 @@
+---
+// Brand block at the top of the chapter tree (D-052): title, tagline and a tiny live scene where
+// boxes fall, bounce and stack. The physics is the compiled Box2D Lite oracle from
+// starter/oracle/engines, so the site holds no readable engine code (AGENTS.md rule 4).
+// Click the scene to drop the boxes again. With reduced motion it shows the settled stack.
+import { base } from "../lib/course";
+---
+<a class="brand-block" href={`${base}/`} aria-label="Physics From Scratch, home">
+  <span class="bb-title"><span class="bb-mark" aria-hidden="true">◐</span>Physics<br />from scratch</span>
+  <span class="bb-tag">Make things fall, bounce and stack</span>
+  <canvas class="bb-scene" aria-hidden="true" title="Click to drop again"></canvas>
+</a>
+
+<script>
+  import { LiteBody, LiteWorld } from "../../../starter/oracle/engines/lite.js";
+
+  const canvas = document.querySelector<HTMLCanvasElement>(".bb-scene");
+  if (canvas) run(canvas);
+
+  function run(canvas: HTMLCanvasElement) {
+    const ctx = canvas.getContext("2d")!;
+    const W = 6, H = 5;               // scene size in metres
+    const dt = 1 / 60;
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let world: LiteWorld, boxes: LiteBody[], t = 0;
+
+    // A few boxes of different sizes, dropped from staggered heights with a little spin.
+    function reset() {
+      world = new LiteWorld({ x: 0, y: -10 }, { iterations: 10 });
+      const ground = new LiteBody({ x: W * 2, y: 1 }, Infinity);
+      ground.position = { x: W / 2, y: -0.5 };
+      world.add(ground);
+      boxes = [];
+      for (let i = 0; i < 6; i++) {
+        const s = 0.55 + Math.random() * 0.6;
+        const b = new LiteBody({ x: s * (1 + Math.random() * 0.5), y: s }, s * s);
+        b.position = { x: 2.7 + Math.random() * 2.4, y: 4 + i * 1.4 };
+        b.rotation = (Math.random() - 0.5) * 1.2;
+        b.angularVelocity = (Math.random() - 0.5) * 2;
+        b.friction = 0.5;
+        world.add(b);
+        boxes.push(b);
+      }
+      t = 0;
+    }
+
+    // Scheme colours, read from the page so the scene follows the dropdown and the theme toggle.
+    function colours() {
+      const css = getComputedStyle(document.documentElement);
+      const v = (n: string) => css.getPropertyValue(n).trim();
+      return { fills: [v("--accent"), v("--term"), v("--try"), v("--key"), v("--gotcha")], line: v("--muted") };
+    }
+
+    function draw() {
+      const dpr = devicePixelRatio || 1;
+      const { width, height } = canvas.getBoundingClientRect();
+      if (canvas.width !== Math.round(width * dpr)) { canvas.width = Math.round(width * dpr); canvas.height = Math.round(height * dpr); }
+      const k = (height / H) * dpr;   // pixels per metre, so the scene fills the canvas height
+      const ox = canvas.width - W * k; // pin the scene to the right edge
+      const c = colours();
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.strokeStyle = c.line; ctx.lineWidth = dpr;
+      ctx.beginPath(); ctx.moveTo(ox, canvas.height - dpr / 2); ctx.lineTo(canvas.width, canvas.height - dpr / 2); ctx.stroke();
+      boxes.forEach((b, i) => {
+        ctx.save();
+        ctx.translate(ox + b.position.x * k, canvas.height - b.position.y * k);
+        ctx.rotate(-b.rotation);
+        ctx.fillStyle = c.fills[i % c.fills.length];
+        ctx.globalAlpha = 0.9;
+        ctx.fillRect((-b.width.x / 2) * k, (-b.width.y / 2) * k, b.width.x * k, b.width.y * k);
+        ctx.restore();
+      });
+    }
+
+    reset();
+    if (still) {
+      for (let i = 0; i < 600; i++) world.step(dt);
+      draw();
+      new MutationObserver(draw).observe(document.documentElement, { attributes: true });
+      return;
+    }
+
+    canvas.addEventListener("click", (e) => { e.preventDefault(); reset(); });
+    // Run for 8 s, hold the stack for 6 s, then drop again. rAF pauses in hidden tabs.
+    let last = performance.now(), acc = 0;
+    function frame(now: number) {
+      acc += Math.min(now - last, 100) / 1000; last = now;
+      while (acc >= dt) { if (t < 8) world.step(dt); t += dt; acc -= dt; }
+      if (t > 14) reset();
+      draw();
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+</script>
+
+<style>
+  .brand-block {
+    position: relative; display: block; overflow: hidden; margin: 0 0 22px; padding: 14px 14px 12px;
+    min-height: 118px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface);
+    color: var(--ink); text-decoration: none;
+  }
+  .brand-block:hover { border-color: var(--accent); }
+  .bb-title {
+    position: relative; z-index: 1; display: block; font: 700 1.12rem/1.15 var(--serif);
+    letter-spacing: 0.02em; text-transform: uppercase;
+  }
+  .bb-mark { color: var(--accent); margin-right: 6px; }
+  .bb-tag { position: relative; z-index: 1; display: block; max-width: 9.5rem; margin-top: 8px; font-size: 0.8rem; line-height: 1.35; color: var(--muted); }
+  .bb-scene { position: absolute; right: 0; bottom: 0; width: 62%; height: 100%; cursor: pointer; }
+</style>
