@@ -19,6 +19,7 @@ Stack: TypeScript, Vite, Vitest, Canvas 2D. Site: Astro on GitHub Pages. Live at
 
 - Vertical slice first. The bar is "explain 2D physics to your grandma", and it should be fun.
 - **Gio writes the lessons himself**, because he is learning too. Do not write lessons for later modules. The agent-drafted M0 to M2 pills are first drafts for Gio to rewrite (OQ-21).
+- **Proofreading Gio's lessons:** use the checklist in `docs/style/explanation-style.md`.
 - Claude writes **study guides** instead: short, one per topic, with an index, in `docs/study/` (start from `integration.md`). Not lessons: no course voice, no exercises. Gio picks the next topic.
 
 # Rules that are easy to forget

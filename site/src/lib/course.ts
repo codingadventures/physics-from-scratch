@@ -25,3 +25,25 @@ export async function lessonsInOrder(): Promise<Lesson[]> {
     return ka[0] - kb[0] || ka[1] - kb[1] || ka[2] - kb[2];
   });
 }
+
+/** Reader-facing chapter names for the sidebar tree (D-051, prototype). Keyed by the internal
+ *  module marker, which readers never see. The names are placeholders for Gio to rename. */
+export const chapterNames: Record<string, string> = {
+  m0: "Getting started",
+  m1: "Bodies that move",
+  m2: "Finding collisions",
+};
+
+export type Chapter = { name: string; lessons: Lesson[] };
+
+/** Lessons grouped by chapter, in reading order. */
+export async function chaptersInOrder(): Promise<Chapter[]> {
+  const out: Chapter[] = [];
+  for (const e of await lessonsInOrder()) {
+    const name = chapterNames[e.data.module] ?? "More";
+    const last = out[out.length - 1];
+    if (last?.name === name) last.lessons.push(e);
+    else out.push({ name, lessons: [e] });
+  }
+  return out;
+}
