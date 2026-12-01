@@ -4,6 +4,7 @@
 // Below 1100px the right list goes; below 860px the tree becomes a drawer.
 import "katex/dist/katex.min.css";
 import { base, chaptersInOrder, label, type Lesson as Entry } from "../lib/course";
+import { PAPER, schemes, schemesCss } from "../lib/schemes";
 
 type Heading = { depth: number; slug: string; text: string };
 interface Props {
@@ -32,17 +33,29 @@ const showToc = !wide && toc.length > 1;
     <title>{title} · Physics From Scratch</title>
     <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
     <script is:inline>
-      // Apply a saved theme before first paint, so there is no flash.
-      try { const t = localStorage.getItem("pfs-theme"); if (t) document.documentElement.dataset.theme = t; } catch {}
+      // Apply the saved theme and colour scheme before first paint, so there is no flash.
+      try {
+        const t = localStorage.getItem("pfs-theme"); if (t) document.documentElement.dataset.theme = t;
+        const s = localStorage.getItem("pfs-scheme"); if (s && s !== "paper") document.documentElement.dataset.scheme = s;
+      } catch {}
+      // ?scheme=slate&theme=dark shows one combination without saving it (handy for sharing).
+      const q = new URLSearchParams(location.search);
+      if (q.get("scheme")) q.get("scheme") === "paper" ? delete document.documentElement.dataset.scheme : (document.documentElement.dataset.scheme = q.get("scheme"));
+      if (q.get("theme")) document.documentElement.dataset.theme = q.get("theme");
     </script>
+    <style is:global set:html={schemesCss()}></style>
   </head>
   <body>
     <header class="topbar">
       <button class="menu" aria-controls="tree" aria-expanded="false">Contents</button>
-      <a class="brand" href={`${base}/`}><span class="mark" aria-hidden="true">◐</span> Physics From Scratch</a>
+      <a class="brand" href={`${base}/`}><span class="mark" aria-hidden="true">◐</span> <span class="name">Physics From Scratch</span></a>
       <nav class="top-links">
         <a href={`${base}/journal/`}>Journal</a>
         <a href="https://github.com/codingadventures/physics-from-scratch">GitHub</a>
+        <select class="scheme" aria-label="Colour scheme" title="Colour scheme (prototype)">
+          <option value={PAPER.id}>{PAPER.name}</option>
+          {schemes.map((s) => <option value={s.id}>{s.name}</option>)}
+        </select>
         <button class="theme" aria-label="Switch light or dark theme" title="Light or dark">◑</button>
       </nav>
     </header>
@@ -109,6 +122,15 @@ const showToc = !wide && toc.length > 1;
       : matchMedia("(prefers-color-scheme: dark)").matches;
     root.dataset.theme = dark ? "light" : "dark";
     try { localStorage.setItem("pfs-theme", root.dataset.theme); } catch {}
+  });
+
+  // Colour scheme picker (prototype). Paper is the default and needs no attribute.
+  const picker = document.querySelector<HTMLSelectElement>(".scheme")!;
+  picker.value = root.dataset.scheme ?? "paper";
+  picker.addEventListener("change", () => {
+    if (picker.value === "paper") delete root.dataset.scheme;
+    else root.dataset.scheme = picker.value;
+    try { localStorage.setItem("pfs-scheme", picker.value); } catch {}
   });
 
   // Small screens: the tree is a drawer.
@@ -185,17 +207,18 @@ const showToc = !wide && toc.length > 1;
   .top-links { margin-left: auto; display: flex; align-items: center; gap: 16px; font-size: 0.92rem; }
   .top-links a { color: var(--muted); text-decoration: none; }
   .top-links a:hover { color: var(--ink); }
+  .scheme { font: inherit; font-size: 0.85rem; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 3px 6px; max-width: 14rem; }
   button { font: inherit; color: var(--ink); background: none; border: 1px solid var(--line); border-radius: 6px; padding: 2px 10px; cursor: pointer; }
   .menu { display: none; }
 
   /* Three columns: tree, reading column, "On this page" */
   .shell {
     display: grid; grid-template-columns: 270px minmax(0, 1fr) 220px; gap: 48px;
-    max-width: 1360px; margin: 0 auto; padding: 0 24px;
+    max-width: 1440px; margin: 0 auto; padding: 0 24px;
   }
   .shell.no-toc { grid-template-columns: 270px minmax(0, 1fr); }
   .shell.wide { grid-template-columns: 270px minmax(0, 1fr); }
-  .page { min-width: 0; max-width: 46rem; padding: 32px 0 0; }
+  .page { min-width: 0; max-width: 52rem; padding: 32px 0 0; }
   .shell.wide .page { max-width: 1100px; }
 
   /* Chapter tree */
@@ -277,6 +300,7 @@ const showToc = !wide && toc.length > 1;
   @media (max-width: 860px) {
     .menu { display: inline-block; }
     .top-links a { display: none; }
+    .scheme { max-width: 7.5rem; }
     .shell, .shell.no-toc, .shell.wide { display: block; padding: 0 16px; }
     .tree {
       position: fixed; top: 56px; left: 0; bottom: 0; width: min(300px, 85vw); max-height: none; z-index: 15;
@@ -287,5 +311,8 @@ const showToc = !wide && toc.length > 1;
     .page { padding-top: 20px; }
     .pager { grid-template-columns: 1fr; }
     .card.next { grid-column: 1; }
+  }
+  @media (max-width: 480px) {
+    .brand .name { display: none; }
   }
 </style>
