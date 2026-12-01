@@ -15,7 +15,7 @@ A small engine that simulates 2..N rigid bodies, detects collisions between circ
 
 ## Status
 
-**Vertical slice.** Built and live: the starter project with Exercise 0 to 2 stubs and tests, first-draft pills for the first three modules, the interactive visuals player, the Box2D oracle, the [site](https://codingadventures.github.io/physics-from-scratch/), and an in-browser editor for Exercise 1. Later modules are outlines only. The author is rewriting the lessons in their own voice. The plan lives in [docs/plan/INDEX.md](docs/plan/INDEX.md).
+**Vertical slice.** Built and live: the starter project with Exercise 0 to 2 stubs and tests, first-draft pills for the first three modules, the interactive visuals player, the Box2D oracle, the [site](https://codingadventures.github.io/physics-from-scratch/), and an in-browser editor for Exercise 1. Later modules are outlines only. The author is rewriting the lessons in their own voice.
 
 ## Getting started
 
@@ -39,26 +39,20 @@ Then, from the repository root (any editor; in WebStorm click the ▶ next to a 
 | `npm test` | Runs the exercise tests (`npm test -- ex1` for one exercise) |
 | `npm run progress` | Passing tests per exercise |
 
-More: [starter/README.md](starter/README.md).
+Full command list and editor notes: [starter/README.md](starter/README.md).
 
 **Author:** `npm run setup:author` also installs the site and asks which IDE (WebStorm, VS Code, none) should get run configurations. They are generated, so they are not committed. `npm run site` serves the site at http://localhost:4321.
 
-## Repository layout
+## Docs
 
-| Path | Purpose |
+| Doc | For |
 |---|---|
-| `docs/plan/` | The plan, one folder per section (start at INDEX.md) |
-| `course/` | Lesson content: pills and exercise pages (first drafts for M0-M2) |
-| `starter/` | The TypeScript starter project: given code, stubs, tests, demos, and `oracle/` (Box2D yardsticks and scoring) |
-| `site/` | The website, published at https://codingadventures.github.io/physics-from-scratch/ |
-| `docs/study/` | Study guides for the author, one per topic |
-| `journal/` | The author's own posts about doing the course (not created yet) |
-
-A longer folder map, and a short note on Astro: [docs/repo-structure.md](docs/repo-structure.md).
-
-## Working with agents
-
-Agents (Claude Code) start from [CLAUDE.md](CLAUDE.md), which points to [AGENTS.md](AGENTS.md).
+| [starter/README.md](starter/README.md) | Every learner command, editor and dev container notes |
+| [starter/oracle/README.md](starter/oracle/README.md) | How your engine is scored against Box2D |
+| [docs/repo-structure.md](docs/repo-structure.md) | Folder map, how the pieces connect, a short note on Astro |
+| [docs/study/README.md](docs/study/README.md) | Study guides for the author, one per topic |
+| [docs/plan/INDEX.md](docs/plan/INDEX.md) | The plan, statuses, decisions (D-xxx) and open questions (OQ-xx) |
+| [CLAUDE.md](CLAUDE.md), [AGENTS.md](AGENTS.md) | Rules for agents (Claude Code starts from CLAUDE.md) |
 
 ## Licence
 

@@ -1,4 +1,4 @@
-Read this file, then `AGENTS.md`. `AGENTS.md` holds the hard rules for every agent in this repository and wins if the two ever differ.
+`AGENTS.md` (imported below) holds the hard rules for every agent in this repository and wins if the two ever differ.
 
 @AGENTS.md
 
@@ -42,18 +42,15 @@ Semi-implicit Euler (D-018) and the frozen step order integrate, collide, solve 
 
 # Oracles
 
-In `starter/oracle/`; run `npm run oracle` in `starter/`.
+`starter/oracle/`, run with `npm run oracle` in `starter/`. Engines, scores and provenance: [`starter/oracle/README.md`](starter/oracle/README.md).
 
-- `engines/lite.js`: Box2D Lite port, compiled and minified. A "course order" variant is a diagnostic.
-- `engines/box2d.js`: full Box2D 2.4 (flyover `box2d.ts`), sleeping off.
-- A scoring harness (`lib/`) and per-milestone checks.
 - **The TypeScript source of the Lite port (`lite.ts`, build scripts) is deliberately not in this repo.** Gio keeps it elsewhere, so learners only see compiled code. If it is missing, ask Gio. Never commit it.
 
 # Site and visuals
 
 - No M0 to M6 labels shown to readers. One course index, plus previous and next links on every lesson (D-041).
 - Formulas are KaTeX: `$...$` inline, `$$...$$` displayed (D-040).
-- Static diagrams are Excalidraw `.excalidraw.svg` files in `course/diagrams/` (D-043).
+- Static diagrams are Excalidraw `.excalidraw.svg` files in `course/diagrams/` (D-043, [how to edit](course/diagrams/README.md)).
 - Live canvas visuals stay **sharp, not hand-drawn**. Rough.js was tried and rejected (D-042).
 - The in-browser editor at `/try/integrate/` is also embedded in the exercise page (D-045): CodeMirror 6, Sucrase, a TypeScript language service, a Web Worker runner, and a Box2D outline per body (blue = differs, green = matches). Code is in `site/src/lib/exercise/`. Progress is saved in the browser, with a zip download and upload.
 - The Astro build reads visuals from `../starter/src`, so `site/` cannot build without `starter/` (OQ-24).
@@ -71,7 +68,7 @@ In `starter/oracle/`; run `npm run oracle` in `starter/`.
 | Demos | `cd starter && npm run demo:0` (port 5173) |
 | Oracle scores | `cd starter && npm run oracle` |
 
-Exercise tests fail until solved, so `npm run check` fails on a fresh checkout. CI uses `check:course` instead (D-035).
+Exercise tests fail until solved, so `npm run check` fails on a fresh checkout. CI uses `check:course` instead (D-035). Learner commands: [`starter/README.md`](starter/README.md). Site commands: [`docs/repo-structure.md`](docs/repo-structure.md).
 
 # Open items
 
@@ -80,10 +77,10 @@ Exercise tests fail until solved, so `npm run check` fails on a fresh checkout. 
 - **Backlog:** a side-by-side viewer page in the starter dev server, for local and Codespaces use. Details in `docs/plan/10-backlog`.
 - **Untested:** the dev container, Codespaces and WebStorm's dev container support (D-047, OQ-28). Gio has not tried them yet. The plain local path is the safe one.
 - **Rewrites:** the M0 to M2 pills, at Gio's pace. Batch B (M3, M4) stays paused.
-- **Study guides** not started: moment of inertia, fixed timestep, broadphase, narrowphase, collision response.
+- **Study guides:** only integration is written. Topics and statuses: [`docs/study/README.md`](docs/study/README.md).
 
 # Where things are
 
-[`docs/repo-structure.md`](docs/repo-structure.md) is the folder map, with a short explanation of Astro and how the site uses it.
+[`docs/repo-structure.md`](docs/repo-structure.md) is the folder map, with a short explanation of Astro and how the site uses it. The root [`README.md`](README.md) lists every doc.
 
-`docs/plan/INDEX.md` is the map and holds statuses. `docs/plan/11-decisions` and `12-open-questions` hold every decision and question by id (D-xxx, OQ-xx). Update them when you decide something.
+[`docs/plan/INDEX.md`](docs/plan/INDEX.md) is the plan's map and holds statuses. `docs/plan/11-decisions` and `12-open-questions` hold every decision and question by id (D-xxx, OQ-xx). Update them when you decide something.
