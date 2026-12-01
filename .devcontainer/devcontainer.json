@@ -1,7 +1,7 @@
 {
   "name": "Physics From Scratch",
   "image": "mcr.microsoft.com/devcontainers/typescript-node:24",
-  "postCreateCommand": "cd starter && npm ci && npm run doctor",
+  "postCreateCommand": "npm run setup",
   "forwardPorts": [5173],
   "portsAttributes": {
     "5173": { "label": "Vite demos", "onAutoForward": "openPreview" }

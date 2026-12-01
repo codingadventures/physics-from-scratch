@@ -62,6 +62,7 @@ In `starter/oracle/`; run `npm run oracle` in `starter/`.
 
 | Task | Command |
 |---|---|
+| Set up everything, with IDE run configs (root) | `npm run setup:author` (learners: `npm run setup`) |
 | Site dev server | `cd site && npm run dev` (port 4321, or the next free one such as 4322) |
 | Site build | `cd site && npm run build` |
 | Starter: all checks | `cd starter && npm run check` |
