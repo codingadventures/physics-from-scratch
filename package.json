@@ -1,0 +1,19 @@
+{
+  "name": "physics-from-scratch",
+  "private": true,
+  "description": "Entry point: one-click scripts that forward to starter/ and site/.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "setup:author": "node scripts/setup.mjs --author",
+    "demo": "npm --prefix starter run demo:0",
+    "test": "npm --prefix starter test --",
+    "test:watch": "npm --prefix starter run test:watch",
+    "progress": "npm --prefix starter run progress",
+    "check": "npm --prefix starter run check",
+    "oracle": "npm --prefix starter run oracle",
+    "site": "npm --prefix site run dev",
+    "site:build": "npm --prefix site run build"
+  }
+}

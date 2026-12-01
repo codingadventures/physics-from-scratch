@@ -7,15 +7,15 @@ Your workspace for the course. You implement the stubs in `src/` until the tests
 Pick one:
 
 - **GitHub Codespaces (nothing to install):** on the repository page, choose **Code > Codespaces > Create codespace**. Dependencies install automatically.
-- **Local:** install the current [Node.js LTS](https://nodejs.org) (22.12 or later), then:
+- **Local:** install the current [Node.js LTS](https://nodejs.org) (22.12 or later), then run this in the repository root:
 
   ```sh
-  cd starter
-  npm install
-  npm run doctor
+  npm run setup
   ```
 
-The same commands work on macOS, Windows and Linux.
+  It installs the dependencies and runs `npm run doctor`. It works on macOS, Windows and Linux.
+
+The root `package.json` also has `npm run demo`, `npm test` and `npm run progress`, so you do not need to `cd starter`. The table below lists the full set, run inside `starter/`.
 
 **Your editor.** Any editor works. The `.devcontainer/` is a standard `devcontainer.json`, and its VS Code settings are ignored by other tools. In WebStorm (or another JetBrains IDE), the simplest path is the Local one: open the folder and use its terminal. WebStorm can also open the dev container (it needs Docker running; Colima is not supported yet): open `.devcontainer/devcontainer.json` and use the gutter action **Create Dev Container and Mount Sources**, and pick WebStorm if it asks for the IDE to run inside. JetBrains also lists GitHub Codespaces as supported through Gateway. We have not tested any of this yet, and we do not know whether the dev server's port is forwarded to your browser, so if the demo page does not open, browse to the address below yourself.
 

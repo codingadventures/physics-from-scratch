@@ -20,6 +20,7 @@ physics-from-scratch/
 |---|---|---|
 | `course/m0..m2/` | One `.md` per pill (`pill-1.4-integration.md`) and per exercise page (`exercise-1.md`). `course/diagrams/` holds Excalidraw `.excalidraw.svg` files | Gio (agents drafted the first versions) |
 | `starter/src/` | The engine: `math/`, `dynamics/`, `world/`, `broadphase/`, `narrowphase/`, `solver/`. Exercise files are **stubs** that throw `TODO`; the learner fills them in | The learner. Agents never write solutions |
+| `package.json`, `scripts/setup.mjs` | Root entry point: `npm run setup` (learners) and `setup:author` (installs the site too, generates IDE run configs). Other root scripts forward to `starter/` and `site/` | Agents |
 | `starter/src/trace/`, `render/`, `visuals/`, `demos/` | Given code: the step recorder, debug drawing, the interactive visuals and the `npm run demo:N` pages | Agents |
 | `starter/tests/` | One test file per exercise (`ex0`, `ex1`, `ex2` so far). They fail until solved | Agents |
 | `starter/test-helpers/` | Shared test tools: `expectClose`, seeded random numbers, scene builders | Agents |

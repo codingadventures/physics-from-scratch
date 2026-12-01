@@ -7,3 +7,5 @@ coverage/
 .env.*
 .astro/
 starter/oracle/out/
+.idea/
+.vscode/tasks.json

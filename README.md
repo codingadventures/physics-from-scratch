@@ -19,7 +19,29 @@ A small engine that simulates 2..N rigid bodies, detects collisions between circ
 
 ## Getting started
 
-Use this repository as a template (**Use this template** on GitHub) so you have your own copy for your solutions. Then either open your copy in **GitHub Codespaces** (nothing to install) or clone it and run `npm install` in `starter/`. Details: [starter/README.md](starter/README.md).
+Pick a path:
+
+| Path | Install | What you get |
+|---|---|---|
+| **Browser**: the [site](https://codingadventures.github.io/physics-from-scratch/) | Nothing | Lessons, visuals, Exercise 1 in the in-browser editor |
+| **Codespaces**: your copy > **Code > Codespaces** | Nothing (setup runs itself) | Every exercise, the tests, the demos, the Box2D score |
+| **Local**: clone your copy | [Node.js LTS](https://nodejs.org), then `npm run setup` | Same as Codespaces |
+
+For Codespaces or Local, first make your own copy: **Use this template** on GitHub.
+
+The GitHub Pages site is static: it runs code in your browser, but it cannot run the tests or the demo server. Those need Node, on your machine or in Codespaces.
+
+Then, from the repository root (any editor; in WebStorm click the ▶ next to a script in `package.json`):
+
+| Command | Does |
+|---|---|
+| `npm run demo` | Opens the demos at http://localhost:5173 (only while it runs) |
+| `npm test` | Runs the exercise tests (`npm test -- ex1` for one exercise) |
+| `npm run progress` | Passing tests per exercise |
+
+More: [starter/README.md](starter/README.md).
+
+**Author:** `npm run setup:author` also installs the site and asks which IDE (WebStorm, VS Code, none) should get run configurations. They are generated, so they are not committed. `npm run site` serves the site at http://localhost:4321.
 
 ## Repository layout
 
