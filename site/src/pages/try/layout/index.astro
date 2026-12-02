@@ -1,0 +1,11 @@
+---
+// Prototype (D-051): the component kit. Shows every building block a lesson can use, rendered
+// from Markdown through the same pipeline as the lessons.
+import Lesson from "../../../layouts/Lesson.astro";
+import { lessonsInOrder } from "../../../lib/course";
+import { Content, getHeadings } from "../../../samples/kit.md";
+const first = (await lessonsInOrder())[0];
+---
+<Lesson title="Layout kit" headings={getHeadings()} next={first}>
+  <Content />
+</Lesson>
