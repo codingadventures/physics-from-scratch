@@ -1,0 +1,33 @@
+---
+// Logo candidates (OQ-29). Switch the colour dropdown to see each icon in every scheme.
+import Lesson from "../../layouts/Lesson.astro";
+import { iconSvg, pixelIcons } from "../../lib/pixelIcons";
+const ids = Object.keys(pixelIcons);
+---
+<Lesson title="Logo candidates">
+  <p>Three 8-bit icons, 16 by 16 pixels, coloured by the current scheme. Try the colour dropdown and the light/dark toggle. Each row shows tab size (16 px), sidebar size (32 px) and large.</p>
+  {ids.map((id) => (
+    <section class="cand">
+      <h2>{pixelIcons[id].name}</h2>
+      <p class="meta">{pixelIcons[id].idea}</p>
+      <div class="sizes">
+        <span set:html={iconSvg(id, 16)} />
+        <span set:html={iconSvg(id, 32)} />
+        <span set:html={iconSvg(id, 64)} />
+        <span set:html={iconSvg(id, 128)} />
+      </div>
+      <div class="mock">
+        <span set:html={iconSvg(id, 36)} />
+        <span class="mock-name">Avalanche<small>Physics from scratch</small></span>
+      </div>
+    </section>
+  ))}
+</Lesson>
+<style>
+  .cand { margin: 2rem 0; }
+  .sizes { display: flex; align-items: flex-end; gap: 28px; flex-wrap: wrap; padding: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+  .sizes span, .mock span { display: block; line-height: 0; }
+  .mock { display: inline-flex; align-items: center; gap: 12px; margin-top: 12px; padding: 12px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+  .mock-name { font: 700 1.25rem/1.1 var(--serif); text-transform: uppercase; letter-spacing: 0.04em; line-height: 1.1 !important; }
+  .mock-name small { display: block; font: 400 0.8rem var(--sans); text-transform: none; letter-spacing: 0; color: var(--muted); }
+</style>
